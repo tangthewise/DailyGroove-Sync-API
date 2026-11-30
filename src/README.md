@@ -2,7 +2,7 @@
 
 > ## ⚠️ DELIBERATELY VULNERABLE UNTIL HARDENED — DO NOT DEPLOY
 > This API started as an intentionally insecure baseline so each flaw can be exploited, documented
-> and then fixed **in place**, one stage at a time (see `../SECURITY-JOURNEY.md`; each stage's
+> and then fixed **in place**, one stage at a time (see `../docs/SECURITY-JOURNEY.md`; each stage's
 > end state is a git tag, starting with `stage-0-baseline`). **Never run it on a public network
 > or with real data** until the journey says the relevant stages are done. The password in
 > `appsettings.json` has no credentials: the local connection string uses Windows authentication to LocalDB.
@@ -55,4 +55,4 @@ Note: SQL Server will not accept a client-supplied `rowversion`, so "set server-
 demonstrated through the owner and the timestamp (a far-future `UpdatedAtUtc` permanently wins
 last-write-wins).
 
-See `../SECURITY-JOURNEY.md` for the staged hardening plan.
+See `../docs/SECURITY-JOURNEY.md` for the staged hardening plan.

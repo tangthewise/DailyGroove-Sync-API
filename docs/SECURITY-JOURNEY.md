@@ -27,7 +27,7 @@ The tests become permanent regression tests.
 | 8 | Pipeline | (added later) | ⏳ |
 | 9 | Monitoring | (added later) | ⏳ |
 
-Study order and certification mapping (SC-500, optional BSCP) are in `.claude/sync-api-kickoff.md`
+Study order and certification mapping (SC-500, optional BSCP) are in [`sync-api-kickoff.md`](sync-api-kickoff.md)
 and the study map below.
 
 ### Why this order
@@ -179,7 +179,7 @@ Locally, until then: run `-class DailyGroove.Sync.Api.Tests.SyncHappyPathTests`,
 
 ## Stage 0 — Baseline
 
-**State:** a working sync API with eight known flaws (catalogued in `src/README.md`).
+**State:** a working sync API with eight known flaws (catalogued in [`src/README.md`](../src/README.md)).
 **Proof the flaws exist:** 12 tests (11 in `AttackTests`, 1 in `AbuseLimitTests`) that assert the protected behaviour and therefore
 **fail** against the baseline. Tagged by stage (`-trait "Stage=…"`): Authentication (1),
 ObjectAuthorization (3), MassAssignmentAndValidation (3), Configuration (3), AbuseLimits (1),
@@ -207,7 +207,7 @@ environment variable), never a committed file.
 Tag `stage-gate-secrets` (to be created by the repo owner after committing).
 **What I learned / still open:**
 - **Deleting a secret from the current file does not remove it from Git history.** The baseline placeholder
-  is still in history (commit `c9ab3d0`, and so in the `stage-0-baseline` tag). That is harmless here because
+  is still in history (commit `b198d62`, and so in the `stage-0-baseline` tag). That is harmless here because
   it was a throwaway value, never used anywhere else. If it had been real, the fix would be to **rotate it**
   (treat it as compromised, replace it), not just delete it.
 - Do not rewrite history to hide it: the before/after story is the point of this repo.

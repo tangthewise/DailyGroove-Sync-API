@@ -10,7 +10,7 @@ namespace DailyGroove.Sync.Api.Tests;
 /// weakness. A test turns GREEN only once the matching protection is in place, and then stays
 /// as a permanent regression test.
 ///
-/// Every test carries a "Stage" trait (see API/SECURITY-JOURNEY.md) so one stage can be run alone:
+/// Every test carries a "Stage" trait (see docs/SECURITY-JOURNEY.md) so one stage can be run alone:
 ///   dotnet run --project DailyGroove.Sync.Api.Tests -- -trait "Stage=Authentication"
 ///
 /// OWASP API Security Top 10 (2023) mapping is noted on each test.

@@ -1,6 +1,7 @@
 <Solution>
-  <Folder Name="/Claude/">
-    <File Path="../SECURITY-JOURNEY.md" />
+  <Folder Name="/docs/">
+    <File Path="../docs/SECURITY-JOURNEY.md" />
+    <File Path="../docs/sync-api-kickoff.md" />
   </Folder>
   <Project Path="DailyGroove.Sync.Api.Tests/DailyGroove.Sync.Api.Tests.csproj" />
   <Project Path="DailyGroove.Sync.Api/DailyGroove.Sync.Api.csproj" />
