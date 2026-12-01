@@ -16,7 +16,7 @@ The tests become permanent regression tests.
 | Stage | Topic | Test trait (`-trait "Stage=…"`) | Status |
 |---|---|---|---|
 | 0 | Baseline sync API (insecure on purpose) | — | ✅ Built. 10 sync tests green (7 protocol + 3 correctness); 12 security tests deliberately RED (as at the baseline tag) |
-| Gate | Secrets hygiene (part A): no committed password | `SecretsHygiene` | ✅ Done — 11 security tests still RED, 10 sync tests green |
+| Gate | Secrets hygiene (part A): no committed password | `SecretsHygiene` | ✅ Done — 11 security tests still RED, 10 sync tests green. 📚 Background reading outstanding ([`STUDY-LOG.md`](STUDY-LOG.md)) |
 | 1 | Threat model | — (document) | ⏳ |
 | 2 | Authentication | `Authentication` | ⏳ |
 | 3 | Object-level authorization | `ObjectAuthorization` | ⏳ |
@@ -27,8 +27,8 @@ The tests become permanent regression tests.
 | 8 | Pipeline | (added later) | ⏳ |
 | 9 | Monitoring | (added later) | ⏳ |
 
-Study order and certification mapping (SC-500, optional BSCP) are in [`sync-api-kickoff.md`](sync-api-kickoff.md)
-and the study map below.
+Study order and certification mapping (SC-500, optional BSCP) are in [`sync-api-kickoff.md`](sync-api-kickoff.md) and the study map below.
+Study progress is tracked in [`STUDY-LOG.md`](STUDY-LOG.md).
 
 ### Why this order
 The original kickoff brief listed ten stages in a different order. They were re-sequenced by
@@ -118,6 +118,22 @@ although Learn's search index still lists them. Use these instead:
    *(these three are ordinary docs articles; not re-checked in the 2026-11-05 pass)*.
 
 The Gate itself needs only items 1 and 7 (user secrets). Items 2–6 are the Stage 7 groundwork.
+
+### Stage 1 study order (threat model)
+Learning path: [Threat Modeling Security Fundamentals](https://learn.microsoft.com/training/paths/tm-threat-modeling-fundamentals/)
+(7 modules, beginner–intermediate). Not an SC-500 measured skill, but it is how the Stage 1 deliverable gets
+built: a data-flow diagram of the sync API, a STRIDE threat list, and a prioritised list of controls that
+maps onto Stages 2–9.
+
+1. [Introduction to threat modeling](https://learn.microsoft.com/training/modules/tm-introduction-to-threat-modeling/) — the four phases (design, break, fix, verify) and where the model sits in the lifecycle
+2. [Create a threat model using data-flow diagram elements](https://learn.microsoft.com/training/modules/tm-create-a-threat-model-using-foundational-data-flow-diagram-elements/) — processes, data stores, external entities, data flows, trust boundaries
+3. [Provide context with the right depth layer](https://learn.microsoft.com/training/modules/tm-provide-context-with-the-right-depth-layer/) — choose the diagram depth; for this API, one level below the system context
+4. [Approach your data-flow diagram with the right threat model focus](https://learn.microsoft.com/training/modules/tm-approach-your-data-flow-diagram-with-the-right-threat-model-focus/) — asset-focused vs attacker-focused; the sync data is the asset
+5. [Use a framework to identify threats and find ways to reduce or eliminate risk](https://learn.microsoft.com/training/modules/tm-use-a-framework-to-identify-threats-and-find-ways-to-reduce-or-eliminate-risk/) — STRIDE per element; produces the threat list
+6. [Prioritize your issues and apply security controls](https://learn.microsoft.com/training/modules/tm-prioritize-your-issues-and-apply-security-controls/) — rank threats and map them to controls, which become Stages 2–9
+7. [Use recommended tools to create a data-flow diagram](https://learn.microsoft.com/training/modules/tm-use-recommended-tools-to-create-a-data-flow-diagram/) — Microsoft Threat Modeling Tool and alternatives
+
+Progress through these modules is tracked in [`STUDY-LOG.md`](STUDY-LOG.md).
 
 ---
 
